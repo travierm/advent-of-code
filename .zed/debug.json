@@ -1,0 +1,14 @@
+// Zed debug scenarios. Open any day file (e.g. src/day1/part_1.ts),
+// set breakpoints, then F4 / "debugger: start" and pick a scenario.
+[
+  {
+    "label": "Debug current day file",
+    "adapter": "JavaScript",
+    "type": "pwa-node",
+    "request": "launch",
+    "program": "$ZED_FILE",
+    "cwd": "$ZED_DIRNAME",
+    "console": "internalConsole",
+    "skipFiles": ["<node_internals>/**"]
+  }
+]

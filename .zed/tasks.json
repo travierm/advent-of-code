@@ -1,0 +1,11 @@
+// Run the open day file without the debugger: "task: spawn" -> "node: run current file".
+[
+  {
+    "label": "node: run current file",
+    "command": "node",
+    "args": ["$ZED_FILE"],
+    "cwd": "$ZED_DIRNAME",
+    "use_new_terminal": false,
+    "reveal": "always"
+  }
+]
