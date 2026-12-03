@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (name: string) =>
-  readFileSync(join(import.meta.dirname, name), "utf8");
+  readFileSync(join(import.meta.dirname, "inputs", name), "utf8");
 
 function solve(input: string, sortOrder: 'desc'|'asc' = 'desc') {
   const grouped = new Map<number, number>();
@@ -38,6 +38,6 @@ function solve(input: string, sortOrder: 'desc'|'asc' = 'desc') {
     .reduce((product, [id]) => product * id, 1);
 }
 
-assert.equal(solve(read("example_1.txt"), 'desc'), 186276);
-assert.equal(solve(read("input_1.txt"), 'desc'), 114404778);
-assert.equal(solve(read("input_1.txt"), 'asc'), 301848182);
+assert.equal(solve(read("day1_example.txt"), 'desc'), 186276);
+assert.equal(solve(read("day1_input.txt"), 'desc'), 114404778);
+assert.equal(solve(read("day1_input.txt"), 'asc'), 301848182);

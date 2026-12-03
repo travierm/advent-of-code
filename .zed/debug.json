@@ -1,4 +1,4 @@
-// Zed debug scenarios. Open any day file (e.g. src/day1/part_1.ts),
+// Zed debug scenarios. Open any day file (e.g. src/2026/day1.ts),
 // set breakpoints, then F4 / "debugger: start" and pick a scenario.
 [
   {

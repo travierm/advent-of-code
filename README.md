@@ -12,7 +12,7 @@ pnpm install   # only types + tsc, for editor support and type checking
 ## Running a day
 
 ```bash
-node src/day1/part_1.ts
+node src/2026/day1.ts
 pnpm typecheck            # type check everything
 ```
 
@@ -27,7 +27,7 @@ Read input relative to the day file so it works from any directory:
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const input = readFileSync(join(import.meta.dirname, 'input.txt'), 'utf8');
+const input = readFileSync(join(import.meta.dirname, 'inputs', 'day1_input.txt'), 'utf8');
 ```
 
 ### TypeScript gotcha

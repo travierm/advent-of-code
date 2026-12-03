@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (name: string) =>
-  readFileSync(join(import.meta.dirname, name), "utf8").trim();
+  readFileSync(join(import.meta.dirname, "inputs", name), "utf8").trim();
 
 const examples: [string, number][] = [
   ["roygbv", 11],
@@ -52,7 +52,7 @@ examples.forEach((example) => {
   assert.equal(solve(example[0]),example[1])
 })
 
-assert.equal(solve(read('input_1.txt')), 3743)
+assert.equal(solve(read('day2_input.txt')), 3743)
 
 const weights: Record<string, number> = {
     r: 6,
@@ -62,7 +62,7 @@ const weights: Record<string, number> = {
     y: 2,
     o: 1
 }
-const input = read('input_1.txt').split('').sort((a, b) => {
+const input = read('day2_input.txt').split('').sort((a, b) => {
   return weights[b] - weights[a]
 }).join("")
 
