@@ -1,6 +1,6 @@
-# aoc-2026
+# Advent Of Code
 
-Advent of Code 2026 in TypeScript, run directly with Node (no build step).
+Advent of Code in TypeScript, run directly with Node (no build step).
 
 ## Setup
 
