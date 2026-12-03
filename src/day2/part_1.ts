@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (name: string) =>
-  readFileSync(join(import.meta.dirname, name), "utf8");
+  readFileSync(join(import.meta.dirname, name), "utf8").trim();
 
 const examples: [string, number][] = [
   ["roygbv", 11],
@@ -17,34 +17,29 @@ function solve(input: string): number {
   let currentPosition = 0;
 
   const findDistanceToChar = (char: string) => {
-    console.log('finding', char)
     let currentChar = timeline.charAt(currentPosition);
+    let distance = 0;
 
     // troubleshoot next char being the same one we're on to avoid immedite return
     if (currentChar === char && currentPosition === timeline.length) {
       currentPosition = 0;
     } else if (currentChar === char) {
       currentPosition++;
+      distance++;
     }
 
-    let distance = 0;
     while (true) {
-
       if (currentPosition === timeline.length) {
         currentPosition = 0;
       }
 
       const loopChar = timeline.charAt(currentPosition);
-      console.log(loopChar, distance)
       if (loopChar === char) {
-        console.log('returning distance', distance, 'current char', loopChar)
         return distance;
       }
 
       currentPosition++;
       distance++
-      // console.log('distance', distance)
-      // console.log('loop char', loopChar)
     }
   };
 
@@ -53,10 +48,8 @@ function solve(input: string): number {
   }, 0)
 }
 
-console.log(examples[0])
-console.log(solve(examples[0][0]));
-console.log('done')
+examples.forEach((example) => {
+  assert.equal(solve(example[0]),example[1])
+})
 
-// examples.forEach((example) => {
-//   assert.equal(solve(example[0]),example[1])
-// })
+assert.equal(solve(read('input_1.txt')), 3743)
