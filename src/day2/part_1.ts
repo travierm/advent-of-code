@@ -53,3 +53,17 @@ examples.forEach((example) => {
 })
 
 assert.equal(solve(read('input_1.txt')), 3743)
+
+const weights: Record<string, number> = {
+    r: 6,
+    v: 5,
+    b: 4,
+    g: 3,
+    y: 2,
+    o: 1
+}
+const input = read('input_1.txt').split('').sort((a, b) => {
+  return weights[b] - weights[a]
+}).join("")
+
+assert.equal(solve(input), 6241)
